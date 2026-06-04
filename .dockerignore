@@ -1,0 +1,14 @@
+.git
+node_modules
+npm-debug.log
+messenger.db*
+uploads
+data
+.env
+.env.*
+*.log
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+README.md

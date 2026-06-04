@@ -1,0 +1,32 @@
+# render.yaml — Blueprint для развёртывания на render.com
+# Документация: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: miao-messenger
+    runtime: node
+    plan: free               # бесплатный план: 750 ч/мес, засыпает после 15 мин простоя
+    region: frankfurt        # ближе всего к РФ/ЕС
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true   # Render сам сгенерирует случайный секрет
+      # DATA_DIR оставляем дефолтным (рядом с server.js).
+      # Внимание: на бесплатном плане Render диск НЕ персистентный — БД и аватарки
+      # будут сброшены при каждом передеплое или после долгого простоя.
+      # Если хочешь сохранность данных — переведи план на Starter ($7/мес)
+      # и раскомментируй блок disk ниже + добавь DATA_DIR=/var/data
+      #
+      # - key: DATA_DIR
+      #   value: /var/data
+
+    # disk:
+    #   name: miao-data
+    #   mountPath: /var/data
+    #   sizeGB: 1            # $1/мес сверху, доступно только на платных планах
